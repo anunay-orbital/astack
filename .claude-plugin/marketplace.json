@@ -1,12 +1,12 @@
 {
-  "name": "anunay-tstack",
+  "name": "astack",
   "description": "Anunay's fork of tstack, packaged as a Claude Code plugin.",
   "owner": {
-    "name": "anunay-orbital"
+    "name": "anunay"
   },
   "plugins": [
     {
-      "name": "tstack",
+      "name": "astack",
       "source": "./",
       "description": "PR workflow skills: full-send, full-stop, babysit-pr, file-pr, model-council, close-the-loop, what-needs-me and more.",
       "category": "development"
