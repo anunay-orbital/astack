@@ -8,7 +8,7 @@ description: Trigger this if the user says 'full stop', even as a closing "Full 
 Complete the task end-to-end until the PR is ready for the user to merge. Never
 merge it.
 
-Read the user's tstack settings first (`SETTINGS.md` at the plugin root).
+Read the user's astack settings first (`SETTINGS.md` at the plugin root).
 
 ## Permissions and guardrails
 

@@ -1,7 +1,7 @@
-# tstack settings
+# astack settings
 
 The skills are generic. Your team's rules live in your own global
-`CLAUDE.md` or `AGENTS.md`, under a `## tstack settings` heading, so you can
+`CLAUDE.md` or `AGENTS.md`, under a `## astack settings` heading, so you can
 update the skills without losing them. Skills read that section first. A key
 you leave out falls back to the default shown.
 
@@ -24,7 +24,7 @@ you leave out falls back to the default shown.
 ## Example
 
 ```markdown
-## tstack settings
+## astack settings
 - review_bots: my-review-app
 - review_request: PR comment "@my-review-app review"
 - reviewer_reask: 60
@@ -40,4 +40,4 @@ you leave out falls back to the default shown.
 ```
 
 Reading code, CI, issues, chat and read-only data never needs permission in
-any tstack skill. Put anything that must always be asked in `ask_first`.
+any astack skill. Put anything that must always be asked in `ask_first`.

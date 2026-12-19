@@ -5,7 +5,7 @@ description: Monitor a pull request through review and CI. Use when the user ask
 
 # Babysit PR
 
-Read the user's tstack settings first (see `SETTINGS.md` at the root of this
+Read the user's astack settings first (see `SETTINGS.md` at the root of this
 plugin): which review bots gate the PR, how to request them, and the merge
 rules. Reading never needs permission.
 
