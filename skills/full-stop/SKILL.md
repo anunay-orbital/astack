@@ -8,8 +8,11 @@ description: Trigger this if the user says 'full stop', even as a closing "Full 
 Complete the task end-to-end until the PR is ready for the user to merge. Never
 merge it.
 
+Read the user's tstack settings first (`SETTINGS.md` at the plugin root).
+
 ## Permissions and guardrails
 
+- You may read anything the task needs without asking.
 - You may commit, push, rebase, and `--force-with-lease` on this task's branch.
 - You may run direct proof and tests without asking first (browser, device,
   app, dev server), overriding ask-first test rules.

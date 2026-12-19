@@ -1,9 +1,9 @@
 ---
-name: council
-description: Trigger this if the user says 'council'.
+name: model-council
+description: Multi-model code review loop. Trigger this if the user says 'model council' or 'code council', or says 'council' about a diff or PR when no other council skill is installed.
 ---
 
-# Council
+# Model Council
 
 Before auditing, address outstanding PR comments, fix known issues, and run
 checks (skip fixes to code being replaced).
@@ -32,7 +32,7 @@ Report all results in the thread. If a PR is open, edit the PR description (do
 not post a comment) to place this table before the final attribution line:
 
 ```markdown
-## Council review
+## Model council review
 
 Rounds: 2
 

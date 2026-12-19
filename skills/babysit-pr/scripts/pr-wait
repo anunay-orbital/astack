@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pr-wait: watch one GitHub pull request and print one line per real event.
 
-  pr-wait <pr> [--repo owner/name] [--until green|ready|any-change] [--interval 20]
+  pr-wait <pr> [--repo owner/name] [--until green|ready|any-change] [--interval 20] [--bots a,b]
 
 <pr> is a PR number or PR URL. Without --repo, the repo comes from the URL or
 from the current checkout. Stdout carries only events, one line each, so a
@@ -11,7 +11,8 @@ Progress and errors that do not end the run go to stderr.
 --until
   green       required checks passed on the current head (every CI check when
               the base branch requires none)
-  ready      green, Greptile or Macroscope reviewed the current head, and no
+  ready      green, a gating review bot (Greptile or Macroscope, or --bots)
+              reviewed the current head without requesting changes, and no
               review thread is unresolved (default)
   any-change  stop after the first poll that prints an event
 
@@ -59,7 +60,12 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, NoReturn
 
-GATING_BOTS = ("greptile", "macroscope")
+# Review bots whose review on the head commit makes a PR "ready". Override with
+# --bots or PR_WAIT_GATING_BOTS (comma-separated login substrings), for example
+# "spotlight-inspector" when that app is the team's required reviewer.
+GATING_BOTS = tuple(
+    b.strip().lower() for b in os.environ.get("PR_WAIT_GATING_BOTS", "greptile,macroscope").split(",") if b.strip()
+)
 ADVISORY_BOTS = ("coderabbit",)
 # CI and deploy bots report through checks. Their PR comments are status reports.
 STATUS_BOTS = ("github-actions", "vercel", "netlify", "railway", "cloudflare")
@@ -88,7 +94,7 @@ query($owner: String!, $name: String!, $number: Int!) {
       baseRef { target { oid } }
       comments(last: 100) { nodes { id url body author { login __typename } } }
       reviews(last: 100) {
-        nodes { id url state body commit { oid } author { login __typename } }
+        nodes { id url state body submittedAt commit { oid } author { login __typename } }
       }
       reviewThreads(last: 100) {
         nodes {
@@ -417,6 +423,7 @@ class Watcher:
         # summary names the head.
         bot_status: dict[str, str] = {}
         reviewed: list[str] = []
+        changes_requested: list[str] = []
         for bot in GATING_BOTS + ADVISORY_BOTS:
             own_checks = {name: c for name, c in checks.items() if bot_name(name) == bot}
             summaries = [c for c in comments if bot_name(who(c)[0]) == bot]
@@ -434,6 +441,13 @@ class Watcher:
                 bot_status[bot] = f"{bot} {'done' if done else 'pending'}{' (advisory)' if bot in ADVISORY_BOTS else ''}"
             key = f"bot:{bot}:{head}"
             was_done = key in self.reported
+            latest = max(
+                (r for r in own_reviews if (r.get("commit") or {}).get("oid") == head and r.get("state") in ("APPROVED", "CHANGES_REQUESTED")),
+                key=lambda r: r.get("submittedAt") or "",
+                default=None,
+            )
+            if bot in GATING_BOTS and latest and latest["state"] == "CHANGES_REQUESTED":
+                changes_requested.append(bot)
             if done:
                 if bot in GATING_BOTS:
                     reviewed.append(bot)
@@ -505,6 +519,8 @@ class Watcher:
                 self.finish(0, [f"green on {short}: {summary}{self.behind(base, base_oid, head)}"])
             # ready waits for Greptile or Macroscope, never for CodeRabbit.
             if green and reviewed:
+                if changes_requested:
+                    self.finish(1, [f"changes requested by {', '.join(changes_requested)} on {short}"])
                 if unresolved:
                     self.finish(1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"])
                 if merge_state == "BEHIND":
@@ -543,7 +559,11 @@ def main() -> None:
     parser.add_argument("--repo", help="owner/name (default: from the URL or the current checkout)")
     parser.add_argument("--until", choices=("green", "ready", "any-change"), default="ready")
     parser.add_argument("--interval", type=int, default=20, help="seconds between polls (default 20, min 5)")
+    parser.add_argument("--bots", help="comma-separated gating review bots (default: $PR_WAIT_GATING_BOTS or greptile,macroscope)")
     args = parser.parse_args()
+    if args.bots:
+        global GATING_BOTS
+        GATING_BOTS = tuple(b.strip().lower() for b in args.bots.split(",") if b.strip())
     repo, pr = parse_target(args.pr, args.repo)
     _lock = lock(repo, pr)
     Watcher(repo, pr, args.until, max(args.interval, 5)).run()

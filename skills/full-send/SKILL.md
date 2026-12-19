@@ -8,8 +8,13 @@ description: Trigger this if the user says 'full send'.
 Complete the task end-to-end unattended, from current state to a merged PR.
 Only assume this autonomy when the user explicitly says "full send".
 
+Read the user's tstack settings first (`SETTINGS.md` at the plugin root). The
+settings' `ask_first` list always wins over the permissions below.
+
 ## Permissions granted
 
+- Read anything the task needs (code, CI logs, issues, chat threads, metrics,
+  read-only database replicas) without asking.
 - Merge the PR once the merge gate passes.
 - Force-push this task's branch with `--force-with-lease` after a rebase.
 - Run whatever direct proof or tests the change needs without asking first
@@ -31,10 +36,13 @@ Only assume this autonomy when the user explicitly says "full send".
 4. **Babysit to green:** Once the PR is filed, use `babysit-pr`
    (`watch_pull_request` in T3 Code) to stay active through CI and review bots.
    Prove any fixes before pushing.
-5. **Merge:** When the merge gate passes, merge via the repo's normal method
-   (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
+5. **Merge:** When the merge gate passes, merge via the settings'
+   `merge_method` or the repo's normal method (never `--admin`), inside any
+   `merge_windows` that cover the touched paths. If a merge queue or auto-merge is used, wait until GitHub
    shows the PR as merged.
-6. **Report:** Share the PR link, merge commit, proof, and decisions made.
+6. **Close the loop:** Use `close-the-loop` (tracker, source thread,
+   knowledge base).
+7. **Report:** Share the PR link, merge commit, proof, and decisions made.
 
 ## Merge gate
 
@@ -43,7 +51,10 @@ All true on the latest commit:
 - Proof covers every change in the diff.
 - Required checks are green and review bots finished (each finding fixed or
   dismissed with a reason; ignore bot "needs human review" stamps if confident).
-- No human review still requests changes.
+- No human review still requests changes, and every reviewer the settings
+  require approved the current head.
+- Nothing in the diff matches the settings' `ask_first` list (for example
+  migrations or deploy config) unless the user approved it in this task.
 - Branch is up to date with the default branch and mergeable (`BEHIND` or
   `DIRTY` means rebase and re-verify).
 
