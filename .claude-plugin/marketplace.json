@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "anunay-tstack",
+  "description": "A personal fork of tstack, packaged as a Claude Code plugin marketplace.",
+  "owner": {
+    "name": "Anunay"
+  },
+  "plugins": [
+    {
+      "name": "tstack",
+      "source": "./",
+      "description": "PR workflow skills: full-send, full-stop, council, sol-loop, file-pr, takeover, babysit-pr, modernize, catch-up, leaving-pr-comments.",
+      "category": "development",
+      "tags": ["pull-requests", "code-review", "github", "workflow"]
+    }
+  ]
+}

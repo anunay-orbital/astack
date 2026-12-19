@@ -1,0 +1,12 @@
+{
+  "name": "tstack",
+  "version": "0.1.0",
+  "description": "Agent skills for taking a change from idea to a reviewed, green, merged PR. Forked from t3dotgg/tstack.",
+  "author": {
+    "name": "Theo Browne",
+    "url": "https://github.com/t3dotgg"
+  },
+  "homepage": "https://github.com/t3dotgg/tstack",
+  "license": "MIT",
+  "keywords": ["pull-requests", "code-review", "github", "ci", "workflow"]
+}

@@ -29,11 +29,38 @@ Some skills call others. Install the ones they need too:
 
 ## Install
 
+### Claude Code plugin marketplace
+
+This fork is a Claude Code plugin marketplace. Add it once, then install the
+`tstack` plugin, which carries all ten skills (they call each other, so they
+ship together):
+
 ```bash
-git clone https://github.com/t3dotgg/tstack
+claude plugin marketplace add anunay-orbital/tstack
+claude plugin install tstack@anunay-tstack
+```
+
+Or from inside a session:
+
+```
+/plugin marketplace add anunay-orbital/tstack
+/plugin install tstack@anunay-tstack
+```
+
+Plugin skills are namespaced, so they show up as `/tstack:full-send`,
+`/tstack:council`, and so on. Saying the trigger phrase ("full send",
+"council") still works. Pull updates with
+`claude plugin marketplace update anunay-tstack`.
+
+### Copy the skills directly
+
+```bash
+git clone https://github.com/anunay-orbital/tstack
 cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
 cp -R tstack/skills/* ~/.codex/skills/    # Codex
 ```
+
+Upstream: [t3dotgg/tstack](https://github.com/t3dotgg/tstack).
 
 ## Requirements
 
