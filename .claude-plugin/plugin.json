@@ -1,0 +1,19 @@
+{
+  "name": "tstack",
+  "description": "Theo Browne's tstack PR workflow skills, forked by anunay-orbital: prove, file, babysit and merge a change, then close the loop. Tuned through a settings block in your CLAUDE.md.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Theo Browne",
+    "url": "https://github.com/t3dotgg"
+  },
+  "homepage": "https://github.com/anunay-orbital/tstack",
+  "repository": "https://github.com/anunay-orbital/tstack",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "pull-requests",
+    "code-review",
+    "ci",
+    "workflow"
+  ]
+}

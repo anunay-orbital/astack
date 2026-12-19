@@ -50,7 +50,14 @@ substitute another model's name.
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
 
-Open a real PR rather than a draft so review bots run. If `gh pr create` fails
+Start the description with the settings' `pr_first_line` when set (for example
+a mention and a link to the thread the work came from), and link the tracker
+issue named in the task. Never commit screenshots or other proof images to the
+PR branch; upload them to the PR instead.
+
+Open a real PR rather than a draft so review bots run, unless the repo's own
+CI docs or the settings' `draft_first` say to open a draft and mark it ready
+when done. If `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
 to babysit it, continue with the `babysit-pr` skill.

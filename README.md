@@ -11,7 +11,7 @@ not.
 |---|---|---|
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
-| `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
+| `model-council` | "model council" | Gets review from three models from different providers, and loops until they agree. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
@@ -19,18 +19,34 @@ not.
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
 | `catch-up` | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
+| `close-the-loop` | "close the loop" | After a merge: updates the tracker, replies in the thread the work came from, writes lessons down, cleans up. |
+| `what-needs-me` | "what needs me" | One numbered list of what waits on you, checked against live state, with a recommendation on each. |
 
 Some skills call others. Install the ones they need too:
 
-- `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
+- `full-send` uses `sol-loop`, `file-pr`, `babysit-pr`, and `close-the-loop`.
 - `full-stop` uses `full-send`.
-- `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
+- `takeover` uses `modernize`, `file-pr`, `babysit-pr`, `close-the-loop`, and `leaving-pr-comments`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 
 ## Install
 
+As a Claude Code plugin (all skills, kept up to date):
+
 ```bash
-git clone https://github.com/t3dotgg/tstack
+claude plugin marketplace add anunay-orbital/tstack
+claude plugin install tstack@anunay-tstack
+```
+
+In a session, the same is `/plugin marketplace add anunay-orbital/tstack`
+then `/plugin install tstack@anunay-tstack`. Plugin skills are namespaced, for
+example `/tstack:full-send`. Update with `claude plugin marketplace update
+anunay-tstack`.
+
+Or copy the skills by hand:
+
+```bash
+git clone https://github.com/anunay-orbital/tstack
 cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
 cp -R tstack/skills/* ~/.codex/skills/    # Codex
 ```
@@ -45,9 +61,11 @@ cp -R tstack/skills/* ~/.codex/skills/    # Codex
 
 ## Make them yours
 
-These are starting points. Edit them. Put personal settings, like which models
-sit on your council, in your `CLAUDE.md` or `AGENTS.md`, so you can update the
-skills without losing them.
+These are starting points. Put your team's rules (which review bot gates a
+merge, merge method and windows, what always needs your go, where work is
+tracked) in a `## tstack settings` block in your `CLAUDE.md` or `AGENTS.md`.
+The skills read it first. [SETTINGS.md](SETTINGS.md) lists the keys and an
+example. Keep company details there, not in this public repo.
 
 ## License
 
