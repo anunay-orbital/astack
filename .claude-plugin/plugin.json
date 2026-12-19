@@ -1,9 +1,10 @@
 {
   "name": "tstack",
-  "description": "Agent skills for taking a change from idea to merged PR: prove it, file it, babysit it, merge it, and close the loop. Tuned through a settings block in your CLAUDE.md.",
+  "description": "Theo Browne's tstack PR workflow skills, forked by anunay-orbital: prove, file, babysit and merge a change, then close the loop. Tuned through a settings block in your CLAUDE.md.",
   "version": "0.2.0",
   "author": {
-    "name": "anunay-orbital"
+    "name": "Theo Browne",
+    "url": "https://github.com/t3dotgg"
   },
   "homepage": "https://github.com/anunay-orbital/tstack",
   "repository": "https://github.com/anunay-orbital/tstack",
