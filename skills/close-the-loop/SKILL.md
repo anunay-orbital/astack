@@ -6,7 +6,7 @@ description: Finish the paperwork after a PR merges or a task resolves - tracker
 # Close the Loop
 
 Work is not done when the PR merges. It is done when everyone who asked can
-see the result. Read the user's tstack settings first (`SETTINGS.md` at the
+see the result. Read the user's astack settings first (`SETTINGS.md` at the
 plugin root) and do only the steps they configure.
 
 1. **Tracker:** Update the linked issue with what shipped (PR link) and

@@ -12,7 +12,7 @@ The user should be able to answer the whole list in one message, by number.
 Memory and old reports go stale. For each candidate item, read its live state
 first: the PR (state, `merged_by`, reviews on the head, checks), the issue, the
 thread, the config. Drop anything already done, merged, answered or no longer
-true. Drop anything a tstack skill or the settings already let you do: do it
+true. Drop anything an astack skill or the settings already let you do: do it
 instead. Never ask the user to check something you can read.
 
 ## Format

@@ -8,7 +8,7 @@ description: Trigger this if the user says 'full send'.
 Complete the task end-to-end unattended, from current state to a merged PR.
 Only assume this autonomy when the user explicitly says "full send".
 
-Read the user's tstack settings first (`SETTINGS.md` at the plugin root). The
+Read the user's astack settings first (`SETTINGS.md` at the plugin root). The
 settings' `ask_first` list always wins over the permissions below.
 
 ## Permissions granted

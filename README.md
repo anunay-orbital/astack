@@ -1,10 +1,11 @@
-# tstack
+# astack
 
-The agent skills I use every day, cleaned up so anyone can use them. They work
-in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code)
+Agent skills for taking a change from idea to merged PR. A fork of
+[Theo Browne's tstack](https://github.com/t3dotgg/tstack), packaged as a Claude
+Code plugin and tuned through a settings block in your own `CLAUDE.md`. They
+work in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code)
 features when they are available and fall back to native tools when they are
 not.
-
 ## Skills
 
 | Skill | Say | What it does |
@@ -34,21 +35,21 @@ Some skills call others. Install the ones they need too:
 As a Claude Code plugin (all skills, kept up to date):
 
 ```bash
-claude plugin marketplace add anunay-orbital/tstack
-claude plugin install tstack@anunay-tstack
+claude plugin marketplace add anunay-orbital/astack
+claude plugin install astack@anunay-astack
 ```
 
-In a session, the same is `/plugin marketplace add anunay-orbital/tstack`
-then `/plugin install tstack@anunay-tstack`. Plugin skills are namespaced, for
-example `/tstack:full-send`. Update with `claude plugin marketplace update
-anunay-tstack`.
+In a session, the same is `/plugin marketplace add anunay-orbital/astack`
+then `/plugin install astack@anunay-astack`. Plugin skills are namespaced, for
+example `/astack:full-send`. Update with `claude plugin marketplace update
+anunay-astack`.
 
 Or copy the skills by hand:
 
 ```bash
-git clone https://github.com/anunay-orbital/tstack
-cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
-cp -R tstack/skills/* ~/.codex/skills/    # Codex
+git clone https://github.com/anunay-orbital/astack
+cp -R astack/skills/* ~/.claude/skills/   # Claude Code
+cp -R astack/skills/* ~/.codex/skills/    # Codex
 ```
 
 ## Requirements
@@ -63,7 +64,7 @@ cp -R tstack/skills/* ~/.codex/skills/    # Codex
 
 These are starting points. Put your team's rules (which review bot gates a
 merge, merge method and windows, what always needs your go, where work is
-tracked) in a `## tstack settings` block in your `CLAUDE.md` or `AGENTS.md`.
+tracked) in a `## astack settings` block in your `CLAUDE.md` or `AGENTS.md`.
 The skills read it first. [SETTINGS.md](SETTINGS.md) lists the keys and an
 example. Keep company details there, not in this public repo.
 
