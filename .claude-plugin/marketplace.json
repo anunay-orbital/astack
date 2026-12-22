@@ -8,7 +8,7 @@
     {
       "name": "astack",
       "source": "./",
-      "description": "PR workflow skills: full-send, full-stop, babysit-pr, file-pr, model-council, close-the-loop, what-needs-me and more.",
+      "description": "PR workflow skills: full-send, full-stop, babysit-pr, file-pr, model-council, close-the-loop, what-needs-me and more, plus flow-map for visual status maps.",
       "category": "development"
     }
   ]

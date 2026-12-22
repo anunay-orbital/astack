@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow Map"
+  short_description: "Draw a system as a visual map with a status on every step"
+  default_prompt: "Use $flow-map to show me how this works end to end and where it stands."

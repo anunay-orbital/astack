@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow map template</title>
+<meta name="claude:search" content="A reusable template for a flow and status map: lanes for each owner, steps joined by arrows, and a colour on every step for how far it has got. Shows a sample refund flow. Copy it and change the board block to map any system or project. Also called a swimlane, tracker or whiteboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(hsl(40 75% 98%),hsl(0 0% 9%));--ink:light-dark(hsl(42 19% 7%),hsl(60 17% 96%));--mute:light-dark(hsl(45 14% 36%),hsl(40 21% 71%));
+--lane:light-dark(hsl(46 22% 94%),hsl(0 0% 13%));--line:light-dark(hsl(44 13% 55%),hsl(44 13% 55%));--hair:light-dark(hsl(46 21% 84%),hsl(0 0% 24%));
+--live:light-dark(hsl(95 26% 32%),hsl(95 24% 30%));--live-t:#fff;
+--merged:light-dark(hsl(95 30% 88%),hsl(95 32% 17%));--merged-t:light-dark(hsl(95 32% 17%),hsl(95 30% 88%));--merged-b:light-dark(hsl(95 26% 34%),hsl(95 23% 53%));
+--review:light-dark(hsl(206 44% 88%),hsl(209 30% 22%));--review-t:light-dark(hsl(209 40% 19%),hsl(206 40% 92%));--review-b:light-dark(hsl(206 28% 62%),hsl(206 24% 45%));
+--building:light-dark(hsl(47 80% 80%),hsl(35 60% 20%));--building-t:light-dark(hsl(34 84% 16%),hsl(47 80% 85%));--building-b:light-dark(hsl(40 76% 46%),hsl(40 60% 46%));
+--designed:var(--bg);--designed-t:var(--ink);--designed-b:var(--line);
+--none:light-dark(hsl(357 58% 36%),hsl(357 52% 40%));--none-t:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:28px 16px 56px}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:0;text-wrap:balance;max-width:24ch}
+h2{font-size:20px;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid hsl(13 52% 51%);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.top p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.dates{display:flex;margin:0;padding:0;list-style:none}
+.dates li{padding:10px 22px 0 0;border-top:2px solid var(--line);position:relative;font-size:13px;color:var(--mute);white-space:nowrap}
+.dates li:last-child{padding-right:0}
+.dates li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.dates li.now::before{background:var(--ink);border-color:var(--ink)}
+.dates b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.bar{display:flex;gap:4px;margin:24px 0 28px}
+.bar button{font:inherit;text-align:left;border:1.5px solid transparent;border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer;white-space:nowrap;flex-basis:0;min-width:max-content}
+.bar b{font-size:20px;font-weight:600;margin-right:6px}
+.bar button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.live{background:var(--live);color:var(--live-t);border-color:var(--live)!important}
+.merged{background:var(--merged);color:var(--merged-t);border-color:var(--merged-b)!important}
+.review{background:var(--review);color:var(--review-t);border-color:var(--review-b)!important}
+.building{background:var(--building);color:var(--building-t);border-color:var(--building-b)!important}
+.designed{background:var(--designed);color:var(--designed-t);border-color:var(--designed-b)!important;border-style:dashed!important}
+.none{background:var(--none);color:var(--none-t);border-color:var(--none)!important}
+#map{position:relative;display:grid;column-gap:28px;padding:0 0 8px}
+.lane{grid-row:1/-1;background:var(--lane);border-radius:6px;margin:0 -8px}
+.lh{font-weight:600;padding:12px 4px 0;position:relative}
+.lh small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ph{grid-column:1/-1;position:relative;z-index:2;font-size:13px;font-weight:600;color:var(--mute);padding:20px 4px 6px;pointer-events:none}
+.cell{position:relative;z-index:2;display:flex;flex-direction:column;gap:22px}
+.card{border:1.5px solid;border-radius:6px;padding:9px 11px 10px;transition:opacity .18s}
+.card h3{font-size:15px;line-height:1.25;font-weight:600;margin:0 0 5px}
+.card p{margin:0;font-size:13px;line-height:1.4}
+.card .n{margin-top:5px}
+.card svg{width:14px;height:14px;vertical-align:-2px;margin-left:4px}
+.dim{opacity:.18}
+#wires{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+#wires path{fill:none;stroke:var(--line);stroke-width:1.75}#wires marker path{fill:var(--line);stroke:none}
+.key{font-size:13px;color:var(--mute);margin:14px 0 0}.key svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.low{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;margin-top:44px}
+ol,.around{margin:0;padding:0;list-style:none}
+ol{counter-reset:n}ol li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;padding:12px 0;border-top:1px solid var(--hair)}
+ol li::before{content:counter(n);font-weight:600}
+ol b,.around b{font-weight:600}ol span,.around span{color:var(--mute);display:block}
+.around li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--hair)}
+.tag{border:1.5px solid;border-radius:4px;font-size:13px;padding:2px 8px;white-space:nowrap}
+.around .tag{display:inline-block;color:inherit}.around .tag.live,.around .tag.none{color:#fff}.around .tag.review{color:var(--review-t)}.around .tag.merged{color:var(--merged-t)}
+@media(max-width:1000px){.top,.low{grid-template-columns:minmax(0,1fr)}.bar{flex-wrap:wrap}.bar button{flex:1 1 auto!important}#map{column-gap:20px}.lane{margin:0 -5px}.card{padding:8px}.card .n{display:none}.lh small{display:none}}
+@media(max-width:640px){h1{font-size:28px}.dates li{padding-right:12px;white-space:normal;flex:1}#map{display:block}.lane,.lh,#wires{display:none}.cell{gap:10px;margin-bottom:10px}.cell::before{content:attr(data-lane);font-size:13px;color:var(--mute);margin-bottom:-6px}.card .n{display:block}.ph{font-size:18px;color:var(--ink);padding:24px 0 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<div class="top"><div><h1 id="say"></h1><p id="sub"></p></div><ul class="dates" id="dates"></ul></div>
+<div class="bar" id="bar" aria-label="Show one status"></div>
+<div id="map"></div>
+<p class="key" id="key"></p>
+<div class="low"><section><h2>Next, in this order</h2><ol id="next"></ol></section><section><h2>Around the flow</h2><ul class="around" id="around"></ul></section></div>
+</main>
+<script>{
+/* ===== THE BOARD: edit only this block. =====
+   lanes: who or what owns each step, left to right, 2 to 6. rows: the stages, top to bottom, taken from the steps in order.
+   s: live | merged | review | building | designed | none. Rename a status in `names` to suit the topic.
+   link: [text, https url]. mark:1 shows the eye icon explained by `markMeans`. n: one short note.
+   wires: [from id, to id]. Join steps in the same row or the next row. Leave dates, next or around empty to hide them. */
+const BOARD={
+ asOf:"Sample data, not a real project",
+ headline:"Customers can ask for a refund. Nobody can approve one yet.",
+ about:"A refund starts with the customer and ends with money back on their card.",
+ dates:[["Today","Mon 1 Jun",1],["Beta","Mon 15 Jun"],["Launch","Wed 1 Jul"]],
+ lanes:[["Customer","What they see"],["Website","Takes the request"],["Support desk","Decides"],["Payments","Moves the money"]],
+ names:{live:"Live",merged:"Merged, not live",review:"In review",building:"Being built",designed:"Designed only",none:"Not started"},
+ markMeans:"Built, but switched off for customers.",
+ steps:[
+  {id:"ask",row:"Ask",lane:0,t:"Ask for a refund",s:"live",who:"Web team",link:["101","https://example.com/101"],mark:1},
+  {id:"save",row:"Ask",lane:1,t:"Save the request",s:"live",who:"Web team"},
+  {id:"check",row:"Decide",lane:1,t:"Check the order",s:"merged",who:"Web team"},
+  {id:"decide",row:"Decide",lane:2,t:"Approve or refuse",s:"none",who:"Support team",n:"Blocks every step after it"},
+  {id:"pay",row:"Pay",lane:3,t:"Send the money back",s:"building",who:"Payments team"},
+  {id:"tell",row:"Pay",lane:1,t:"Send the email",s:"review",who:"Web team"},
+  {id:"see",row:"Pay",lane:0,t:"See it’s on the way",s:"designed",who:"Design team"}
+ ],
+ wires:[["ask","save"],["save","check"],["check","decide"],["decide","pay"],["pay","tell"],["tell","see"]],
+ next:[["Build the approval step","Support team. It unblocks the last three steps."],["Test one refund end to end","Everyone, before beta."]],
+ around:[["Refund policy page","Design team","designed"],["Partial refunds","After launch","none","Later"]]
+};
+/* ===== end of the board ===== */
+const LANES=BOARD.lanes,NAME=BOARD.names,WIRES=BOARD.wires;
+const $=i=>document.getElementById(i),EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Marked"><path d="M10.7 5.1A10.7 10.7 0 0 1 21.9 11.7a1 1 0 0 1 0 .7 10.7 10.7 0 0 1-1.4 2.5M14.1 14.2a3 3 0 0 1-4.2-4.2M17.5 17.5A10.7 10.7 0 0 1 2.1 12.3a1 1 0 0 1 0-.7 10.7 10.7 0 0 1 4.4-5.1M2 2l20 20"/></svg>';
+const S=BOARD.steps,rows=[...new Set(S.map(s=>s.row))];
+$("say").textContent=BOARD.headline;
+$("sub").textContent=BOARD.about+" "+BOARD.asOf+".";$("map").style.gridTemplateColumns=`repeat(${LANES.length},minmax(0,1fr))`;
+$("dates").innerHTML=BOARD.dates.map(([a,b,n])=>`<li${n?' class="now"':''}><b>${a}</b>${b}</li>`).join("");
+const count=k=>S.filter(s=>s.s===k).length;
+$("bar").innerHTML=Object.keys(NAME).filter(count).map(k=>`<button class="${k}" data-k="${k}" aria-pressed="false" style="flex-grow:${count(k)}"><b>${count(k)}</b>${NAME[k]}</button>`).join("");
+const card=s=>`<article class="card ${s.s}" id="s-${s.id}" data-s="${s.s}"><h3>${s.t}</h3><p>${NAME[s.s]}${s.mark?EYE:""}</p><p>${s.who}${s.link?` · <a href="${s.link[1]}">${s.link[0]}</a>`:""}</p>${s.n?`<p class="n">${s.n}</p>`:""}</article>`;
+$("map").innerHTML=LANES.map((l,i)=>`<div class="lane" style="grid-column:${i+1};grid-row:1/${rows.length*2+3}"></div>`).join("")
+ +LANES.map((l,i)=>`<div class="lh" style="grid-column:${i+1};grid-row:1">${l[0]}<small>${l[1]}</small></div>`).join("")
+ +rows.map((r,y)=>`<div class="ph" style="grid-row:${y*2+2}">${r}</div>`+[...new Set(S.filter(s=>s.row===r).map(s=>s.lane))].map(i=>{const l=LANES[i],c=S.filter(s=>s.row===r&&s.lane===i);return c.length?`<div class="cell" data-lane="${l[0]}" style="grid-column:${i+1};grid-row:${y*2+3}">${c.map(card).join("")}</div>`:""}).join("")).join("")
+ +`<div style="grid-column:1;grid-row:${rows.length*2+2};height:10px"></div><svg id="wires" aria-hidden="true"></svg>`;
+$("key").innerHTML=S.some(s=>s.mark)?EYE+BOARD.markMeans:"";
+$("next").innerHTML=BOARD.next.map(([a,b])=>`<li><div><b>${a}</b><span>${b}</span></div></li>`).join("");
+$("around").innerHTML=BOARD.around.map(([a,b,s,w])=>`<li><div><b>${a}</b><span>${b}</span></div><span class="tag ${w?"designed":s}">${w||NAME[s]}</span></li>`).join("");
+for(const k of["dates","next","around"])if(!BOARD[k].length)(k==="dates"?$(k):$(k).closest("section")).hidden=true;
+const draw=()=>{const m=$("map").getBoundingClientRect();if(getComputedStyle($("wires")).display==="none")return;
+ const box=i=>{const r=$("s-"+i).getBoundingClientRect();return{l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top,x:(r.left+r.right)/2-m.left,y:(r.top+r.bottom)/2-m.top}};
+ $("wires").innerHTML='<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z"/></marker></defs>'+WIRES.map(([p,q])=>{const a=box(p),b=box(q),sp=S.find(s=>s.id===p),sq=S.find(s=>s.id===q);let d;
+  if(sp.row===sq.row&&sp.lane!==sq.lane){const right=b.x>a.x,x1=right?a.r:a.l,x2=right?b.l-2:b.r+2,lo=Math.max(a.t,b.t),hi=Math.min(a.b,b.b),m=(lo+hi)/2,y1=hi-lo>30?m:a.y,y2=hi-lo>30?m:b.y;const mx=x2+(right?-12:12);d=Math.abs(y1-y2)<2?`M${x1} ${y1}H${x2}`:`M${x1} ${y1}H${mx}V${y2}H${x2}`}
+  else{const my=a.x===b.x?0:b.t-14;d=Math.abs(a.x-b.x)<2?`M${a.x} ${a.b}V${b.t-2}`:`M${a.x} ${a.b}V${my}H${b.x}V${b.t-2}`}
+  return `<path d="${d}" marker-end="url(#ah)"/>`}).join("")};
+const ro=new ResizeObserver(draw);ro.observe($("map"));document.fonts?.ready.then(draw);
+let on=null;$("bar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;on=on===b.dataset.k?null:b.dataset.k;
+ document.querySelectorAll("#bar button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===on));document.querySelectorAll(".card").forEach(c=>c.classList.toggle("dim",!!on&&c.dataset.s!==on))});
+}</script></body></html>
