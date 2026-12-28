@@ -23,6 +23,7 @@ not.
 | `close-the-loop` | "close the loop" | After a merge: updates the tracker, replies in the thread the work came from, writes lessons down, cleans up. |
 | `what-needs-me` | "what needs me" | One numbered list of what waits on you, checked against live state, with a recommendation on each. |
 | `flow-map` | "flow map" | Draws a system or project as one page: a lane per owner, arrows between steps, and a color for how far each step has got. |
+| `deslop-ui` | "deslop" (also automatic on UI work) | Removes AI slop from UI: less text, fewer borders, better layout. |
 
 Some skills call others. Install the ones they need too:
 
@@ -71,4 +72,6 @@ example. Keep company details there, not in this public repo.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except `deslop-ui`, which is copied unchanged from
+[gwevans/skills](https://github.com/gwevans/skills/tree/bccaa78faec6bbc4ea8eb2b726323bed6b570739/skills/deslop-ui)
+and belongs to its author. That repo has no license file.
